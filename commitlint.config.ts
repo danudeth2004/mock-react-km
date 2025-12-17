@@ -6,19 +6,31 @@ const config = {
       rules: {
         'oat-ticket-format': ({ raw }: { raw: string }) => {
           const regex =
-            /^\[OAT-\d+\] (feat|fix|chore|docs|refactor|test|style): .+/;
+            /^\[ONEREV-\d+\] (feat|fix|chore|docs|refactor|test|style): .+/;
 
           if (regex.test(raw)) {
             return [true];
           }
 
-          return [false, 'commit message must follow: [OAT-123] feat: message'];
+          return [
+            false,
+            'commit message must follow: [ONEREV-123] feat: message',
+          ];
         },
       },
     },
   ],
 
   rules: {
+    'type-empty': [1, 'never'],
+    'subject-empty': [1, 'never'],
+
+    // บังคับ type ที่อนุญาต
+    'type-enum': [
+      2,
+      'always',
+      ['feat', 'fix', 'chore', 'docs', 'refactor', 'test', 'style'],
+    ],
     'oat-ticket-format': [2, 'always'],
   },
 };
