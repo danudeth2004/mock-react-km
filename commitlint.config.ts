@@ -22,10 +22,10 @@ const config = {
   ],
 
   rules: {
-    'type-empty': [1, 'never'],
-    'subject-empty': [1, 'never'],
+    'type-empty': [0, 'never'],
+    'subject-empty': [0, 'never'],
 
-    // บังคับ type ที่อนุญาต
+    // บังคับ type ที่อนุญาตs
     'type-enum': [
       2,
       'always',
