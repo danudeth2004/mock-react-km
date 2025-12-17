@@ -1,0 +1,17 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+commit_msg_file="$1"
+commit_msg=$(cat "$commit_msg_file")
+
+pattern='^\[ONEREV-[0-9]+\] (feat|fix|chore|docs|refactor|test|style): .+'
+
+if ! echo "$commit_msg" | grep -Eq "$pattern"; then
+  echo "❌ Invalid commit message format."
+  echo ""
+  echo "Expected format:"
+  echo "  [ONEREV-123] feat: Your message"
+  echo ""
+  echo "Allowed types: feat, fix, chore, docs, refactor, test, style"
+  exit 1
+fi
