@@ -1,8 +1,7 @@
 /**
- * @filename: lint-staged.config.js
  * @type {import('lint-staged').Configuration}
  */
 export default {
-    '*': 'prettier',
-    '*.{ts,tsx}': 'eslint',
+    '**/*.{js,jsx,ts,tsx,json,css,md}': 'prettier --write',
+    '**/*.{ts,tsx}': 'eslint',
 };
