@@ -22,7 +22,7 @@ const config = {
   ],
 
   rules: {
-    'type-empty': [0, 'never'],
+    'type-empty': [2, 'always'],
     'subject-empty': [0, 'never'],
 
     // บังคับ type ที่อนุญาตs
